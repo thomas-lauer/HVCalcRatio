@@ -198,8 +198,8 @@ function Get-SummaryObject {
 
 try {
     $resolvedTarget = Get-ResolvedHosts -Name $TargetName
-    $hostResults = foreach ($host in $resolvedTarget.Hosts) {
-        Get-HyperVHostRatio -HyperVHost $host
+    $hostResults = foreach ($hyperVHost in $resolvedTarget.Hosts) {
+        Get-HyperVHostRatio -HyperVHost $hyperVHost
     }
 
     foreach ($hostResult in $hostResults) {
